@@ -1,4 +1,4 @@
-import { users, franchises, type User, type InsertUser, type Franchise, type InsertFranchise } from "@shared/schema";
+import { users, franchises, type User, type InsertUser, type Franchise, type InsertFranchise, type NtsVerificationResult } from "@shared/schema";
 import { db } from "./db";
 import { eq, ilike, and, desc, SQL } from "drizzle-orm";
 
@@ -12,6 +12,7 @@ export interface IStorage {
   getFranchises(filters?: { region?: string; name?: string; sortBy?: 'viewCount' | 'recent' }): Promise<Franchise[]>;
   getFranchiseById(id: number): Promise<Franchise | undefined>;
   incrementViewCount(id: number): Promise<number>;
+  updateFranchiseVerification(id: number, data: NtsVerificationResult): Promise<Franchise | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -46,10 +47,10 @@ export class DatabaseStorage implements IStorage {
       conditions.push(ilike(franchises.name, `%${filters.name}%`));
     }
 
-    let query = db.select().from(franchises);
+    const query = db.select().from(franchises).$dynamic();
 
     if (conditions.length > 0) {
-      query = query.where(conditions.length === 1 ? conditions[0] : and(...conditions));
+      query.where(conditions.length === 1 ? conditions[0] : and(...conditions));
     }
 
     // Apply sorting with secondary sort by createdAt for stability
@@ -75,6 +76,22 @@ export class DatabaseStorage implements IStorage {
       .where(eq(franchises.id, id));
     
     return newCount;
+  }
+
+  async updateFranchiseVerification(id: number, data: NtsVerificationResult): Promise<Franchise | undefined> {
+    const [updated] = await db.update(franchises)
+      .set({
+        ntsBusinessStatus: data.b_stt,
+        ntsBusinessStatusCode: data.b_stt_cd,
+        ntsTaxType: data.tax_type,
+        ntsTaxTypeCode: data.tax_type_cd,
+        ntsEndDate: data.end_dt || null,
+        ntsVerifiedAt: new Date(),
+      })
+      .where(eq(franchises.id, id))
+      .returning();
+    
+    return updated;
   }
 }
 
