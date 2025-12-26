@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient } from "@/lib/queryClient";
+import { FranchiseRegistrationDialog } from "@/components/franchise-registration-dialog";
 
 export default function Admin() {
   const { data: franchises, isLoading } = useFranchises();
@@ -187,13 +188,11 @@ export default function Admin() {
           </Link>
           
           <div className="flex items-center gap-4">
-            <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4">
+            <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4 items-center">
               <Link href="/service-intro" className="hover:text-foreground transition-colors">
                 서비스 소개
               </Link>
-              <Link href="/" className="hover:text-foreground transition-colors">
-                제휴처 등록
-              </Link>
+              <FranchiseRegistrationDialog />
               <Link href="/find-franchise" className="hover:text-foreground transition-colors">
                 가맹점 찾기
               </Link>

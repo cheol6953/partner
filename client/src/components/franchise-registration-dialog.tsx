@@ -129,13 +129,12 @@ export function FranchiseRegistrationDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button 
-          size="lg"
-          className="bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl shadow-lg hover:shadow-primary/25 transition-all duration-300 transform hover:-translate-y-0.5"
+        <button 
+          className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           data-testid="button-register-franchise"
         >
           제휴처 등록
-        </Button>
+        </button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[550px] max-h-[90vh] overflow-y-auto rounded-2xl border-none shadow-2xl bg-card/95 backdrop-blur-sm">
         <DialogHeader>

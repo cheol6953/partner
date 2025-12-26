@@ -1,7 +1,8 @@
 import { Link } from "wouter";
 import { FranchiseList } from "@/components/franchise-list";
 import { FranchiseRegistrationDialog } from "@/components/franchise-registration-dialog";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   return (
@@ -19,13 +20,11 @@ export default function Home() {
           </Link>
           
           <div className="flex items-center gap-4">
-            <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4">
+            <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4 items-center">
               <Link href="/service-intro" className="hover:text-foreground transition-colors">
                 서비스 소개
               </Link>
-              <Link href="/" className="hover:text-foreground transition-colors">
-                제휴처 등록
-              </Link>
+              <FranchiseRegistrationDialog />
               <Link href="/find-franchise" className="hover:text-foreground transition-colors">
                 가맹점 찾기
               </Link>
@@ -33,8 +32,6 @@ export default function Home() {
                 고객센터
               </Link>
             </nav>
-            {/* The prominent action button requested */}
-            <FranchiseRegistrationDialog />
           </div>
         </div>
       </header>

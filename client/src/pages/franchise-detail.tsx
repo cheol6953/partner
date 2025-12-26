@@ -5,6 +5,7 @@ import { useFranchise, useIncrementViewCount } from "@/hooks/use-franchises";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { FranchiseRegistrationDialog } from "@/components/franchise-registration-dialog";
 
 const facilityTypeLabel: Record<string, string> = {
   resort: "리조트",
@@ -70,13 +71,11 @@ export default function FranchiseDetail() {
           </Link>
           
           <div className="flex items-center gap-4">
-            <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4">
+            <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4 items-center">
               <Link href="/service-intro" className="hover:text-foreground transition-colors">
                 서비스 소개
               </Link>
-              <Link href="/" className="hover:text-foreground transition-colors">
-                제휴처 등록
-              </Link>
+              <FranchiseRegistrationDialog />
               <Link href="/find-franchise" className="hover:text-foreground transition-colors">
                 가맹점 찾기
               </Link>
