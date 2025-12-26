@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Sparkles, Mail, Phone, MapPin } from "lucide-react";
+import { Sparkles, Mail, Phone, MapPin, Building } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 export default function CustomerService() {
@@ -66,16 +66,21 @@ export default function CustomerService() {
         {/* Contact Info */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           <Card className="p-8 flex flex-col items-center text-center">
+            <Building className="w-8 h-8 text-primary mb-4" />
+            <h3 className="font-bold text-foreground mb-2">담당부서</h3>
+            <p className="text-muted-foreground">강원특별자치도 지역소멸대응정책관</p>
+          </Card>
+          <Card className="p-8 flex flex-col items-center text-center">
             <Phone className="w-8 h-8 text-primary mb-4" />
             <h3 className="font-bold text-foreground mb-2">전화</h3>
             <p className="text-muted-foreground">033-249-2253</p>
           </Card>
           <Card className="p-8 flex flex-col items-center text-center">
             <Mail className="w-8 h-8 text-primary mb-4" />
-            <h3 className="font-bold text-foreground mb-2">담당부서</h3>
-            <p className="text-muted-foreground">강원특별자치도 지역소멸대응정책관</p>
+            <h3 className="font-bold text-foreground mb-2">이메일</h3>
+            <p className="text-muted-foreground">cheol6953@korea.kr</p>
           </Card>
-          <Card className="p-8 flex flex-col items-center text-center md:col-span-2">
+          <Card className="p-8 flex flex-col items-center text-center">
             <MapPin className="w-8 h-8 text-primary mb-4" />
             <h3 className="font-bold text-foreground mb-2">주소</h3>
             <p className="text-muted-foreground">강원특별자치도 춘천시 중앙로 1 제2별관 5층</p>
