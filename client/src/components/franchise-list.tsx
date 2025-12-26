@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { useFranchises } from "@/hooks/use-franchises";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -124,9 +125,11 @@ export function FranchiseList() {
             </CardContent>
             
             <CardFooter className="pt-0 pb-6 px-6">
-              <button className="w-full py-2.5 rounded-xl bg-secondary/50 hover:bg-secondary text-sm font-medium transition-colors text-foreground">
-                상세 정보 보기
-              </button>
+              <Link href={`/franchise/${item.id}`}>
+                <a className="w-full inline-block py-2.5 rounded-xl bg-secondary/50 hover:bg-secondary text-sm font-medium transition-colors text-foreground text-center">
+                  상세 정보 보기
+                </a>
+              </Link>
             </CardFooter>
           </Card>
         </motion.div>

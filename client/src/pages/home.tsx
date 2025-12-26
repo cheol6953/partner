@@ -1,3 +1,4 @@
+import { Link } from "wouter";
 import { FranchiseList } from "@/components/franchise-list";
 import { FranchiseRegistrationDialog } from "@/components/franchise-registration-dialog";
 import { Sparkles } from "lucide-react";
@@ -8,20 +9,28 @@ export default function Home() {
       {/* Hero / Header Section */}
       <header className="bg-white border-b sticky top-0 z-10 backdrop-blur-md bg-white/80 supports-[backdrop-filter]:bg-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="bg-primary/10 p-2 rounded-lg">
-              <Sparkles className="w-6 h-6 text-primary" />
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground font-display">
-              Franchise<span className="text-primary">Hub</span>
-            </h1>
-          </div>
+          <Link href="/">
+            <a className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+              <div className="bg-primary/10 p-2 rounded-lg">
+                <Sparkles className="w-6 h-6 text-primary" />
+              </div>
+              <h1 className="text-2xl font-bold tracking-tight text-foreground font-display">
+                Franchise<span className="text-primary">Hub</span>
+              </h1>
+            </a>
+          </Link>
           
           <div className="flex items-center gap-4">
             <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4">
-              <a href="#" className="hover:text-foreground transition-colors">서비스 소개</a>
-              <a href="#" className="hover:text-foreground transition-colors">가맹점 찾기</a>
-              <a href="#" className="hover:text-foreground transition-colors">고객센터</a>
+              <Link href="/service-intro">
+                <a className="hover:text-foreground transition-colors">서비스 소개</a>
+              </Link>
+              <Link href="/find-franchise">
+                <a className="hover:text-foreground transition-colors">가맹점 찾기</a>
+              </Link>
+              <Link href="/customer-service">
+                <a className="hover:text-foreground transition-colors">고객센터</a>
+              </Link>
             </nav>
             {/* The prominent action button requested */}
             <FranchiseRegistrationDialog />
