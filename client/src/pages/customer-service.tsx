@@ -77,8 +77,8 @@ export default function CustomerService() {
           </Card>
           <Card className="p-8 flex flex-col items-center text-center">
             <MapPin className="w-8 h-8 text-primary mb-4" />
-            <h3 className="font-bold text-foreground mb-2">주소</h3>
-            <p className="text-muted-foreground">서울시 강남구</p>
+            <h3 className="font-bold text-foreground mb-2">담당부서</h3>
+            <p className="text-muted-foreground">강원특별자치도 지역소멸대응정책관</p>
           </Card>
         </div>
 
