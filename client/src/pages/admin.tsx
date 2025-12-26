@@ -509,7 +509,7 @@ export default function Admin() {
 
       <footer className="border-t bg-card py-12 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-sm text-muted-foreground">© 2024 강원생활도민증 제휴처. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground">© 2025 강원생활도민증 제휴처. All rights reserved.</p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-foreground">이용약관</a>
             <a href="#" className="hover:text-foreground">개인정보처리방침</a>
