@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Link } from "wouter";
-import { Sparkles, RefreshCw, CheckCircle, XCircle, Clock, AlertCircle, Shield } from "lucide-react";
+import { Sparkles, RefreshCw, CheckCircle, XCircle, Clock, AlertCircle, Shield, Upload, FileSpreadsheet } from "lucide-react";
 import { useFranchises } from "@/hooks/use-franchises";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -13,6 +13,8 @@ export default function Admin() {
   const { toast } = useToast();
   const [verifyingId, setVerifyingId] = useState<number | null>(null);
   const [verifyingAll, setVerifyingAll] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleVerifySingle = async (id: number) => {
     setVerifyingId(id);
@@ -73,6 +75,58 @@ export default function Admin() {
       });
     } finally {
       setVerifyingAll(false);
+    }
+  };
+
+  const handleExcelUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    try {
+      const reader = new FileReader();
+      reader.onload = async (event) => {
+        try {
+          const base64 = (event.target?.result as string).split(",")[1];
+          
+          const res = await fetch("/api/admin/upload-excel", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data: base64 }),
+          });
+
+          if (!res.ok) {
+            throw new Error("업로드 실패");
+          }
+
+          const result = await res.json();
+          toast({
+            title: "엑셀 업로드 완료",
+            description: `성공: ${result.success}건, 실패: ${result.failed}건`,
+          });
+
+          queryClient.invalidateQueries({ queryKey: ["/api/franchises"] });
+        } catch (error) {
+          toast({
+            title: "업로드 실패",
+            description: error instanceof Error ? error.message : "오류가 발생했습니다",
+            variant: "destructive",
+          });
+        } finally {
+          setUploading(false);
+          if (fileInputRef.current) {
+            fileInputRef.current.value = "";
+          }
+        }
+      };
+      reader.readAsDataURL(file);
+    } catch (error) {
+      setUploading(false);
+      toast({
+        title: "파일 읽기 실패",
+        description: "파일을 읽을 수 없습니다",
+        variant: "destructive",
+      });
     }
   };
 
@@ -166,16 +220,53 @@ export default function Admin() {
             </p>
           </div>
           
-          <Button
-            onClick={handleVerifyAll}
-            disabled={verifyingAll || isLoading}
-            className="gap-2"
-            data-testid="button-verify-all"
-          >
-            <RefreshCw className={`w-4 h-4 ${verifyingAll ? "animate-spin" : ""}`} />
-            {verifyingAll ? "확인 중..." : "전체 일괄 확인"}
-          </Button>
+          <div className="flex gap-2">
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleExcelUpload}
+              accept=".xlsx,.xls"
+              className="hidden"
+              data-testid="input-excel-file"
+            />
+            <Button
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploading}
+              variant="outline"
+              className="gap-2"
+              data-testid="button-upload-excel"
+            >
+              {uploading ? (
+                <RefreshCw className="w-4 h-4 animate-spin" />
+              ) : (
+                <FileSpreadsheet className="w-4 h-4" />
+              )}
+              {uploading ? "업로드 중..." : "엑셀 업로드"}
+            </Button>
+            <Button
+              onClick={handleVerifyAll}
+              disabled={verifyingAll || isLoading}
+              className="gap-2"
+              data-testid="button-verify-all"
+            >
+              <RefreshCw className={`w-4 h-4 ${verifyingAll ? "animate-spin" : ""}`} />
+              {verifyingAll ? "확인 중..." : "전체 일괄 확인"}
+            </Button>
+          </div>
         </div>
+
+        {/* Excel Upload Info */}
+        <Card className="p-4 mb-8 bg-blue-50 dark:bg-blue-950 border-blue-200 dark:border-blue-800">
+          <div className="flex items-start gap-3">
+            <FileSpreadsheet className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5" />
+            <div>
+              <h4 className="font-medium text-blue-900 dark:text-blue-100 mb-1">엑셀 파일 업로드 안내</h4>
+              <p className="text-sm text-blue-700 dark:text-blue-300">
+                엑셀 파일은 다음 열 순서로 작성해주세요: <strong>시설유형, 상호명, 성명(대표자), 휴대전화번호, 소재지, 사업자등록증번호, 이미지</strong>
+              </p>
+            </div>
+          </div>
+        </Card>
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">

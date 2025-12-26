@@ -3,7 +3,8 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import type { NtsVerificationResult } from "@shared/schema";
+import type { NtsVerificationResult, InsertFranchise } from "@shared/schema";
+import * as XLSX from "xlsx";
 
 // NTS API URL for business status check
 const NTS_API_URL = "https://api.odcloud.kr/api/nts-businessman/v1/status";
@@ -164,6 +165,106 @@ export async function registerRoutes(
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Failed to verify business registration" });
+    }
+  });
+
+  // Excel upload for bulk franchise import
+  app.post("/api/admin/upload-excel", async (req, res) => {
+    try {
+      const { data } = req.body;
+      
+      if (!data) {
+        return res.status(400).json({ message: "No file data provided" });
+      }
+
+      // Decode base64 data
+      const buffer = Buffer.from(data, "base64");
+      const workbook = XLSX.read(buffer, { type: "buffer" });
+      const sheetName = workbook.SheetNames[0];
+      const worksheet = workbook.Sheets[sheetName];
+      const jsonData = XLSX.utils.sheet_to_json(worksheet);
+
+      // Facility type mapping
+      const facilityTypeMap: Record<string, string> = {
+        "리조트": "resort",
+        "호텔": "hotel",
+        "펜션": "pension",
+        "음식점": "restaurant",
+        "제과점": "bakery",
+        "한정식": "korean_cuisine",
+        "카페": "cafe",
+        "디저트": "dessert",
+        "건어물": "dried_goods",
+        "수산물": "seafood",
+        "박물관": "museum",
+        "미술관": "art_gallery",
+        "전시관": "exhibition",
+        "문학관/촌": "literary_hall",
+        "화/수목원": "botanical_garden",
+        "캠핑장": "campsite",
+        "휴양림": "retreat_forest",
+        "자연동굴": "cave",
+        "계곡/폭포": "waterfall",
+        "공원/정원": "park_garden",
+        "출렁다리": "suspension_bridge",
+        "케이블카": "cable_car",
+        "체험마을": "experience_village",
+        "건강검진": "health_checkup",
+        "차량수리": "car_repair",
+        "체육시설": "sports_facility",
+        "의료시설": "medical_facility",
+        "병원/의원": "hospital_clinic",
+        "기타": "other",
+      };
+
+      const results: { success: number; failed: number; errors: string[] } = {
+        success: 0,
+        failed: 0,
+        errors: [],
+      };
+
+      for (const row of jsonData as Record<string, unknown>[]) {
+        try {
+          const facilityTypeKorean = String(row["시설유형"] || "기타").trim();
+          const facilityType = facilityTypeMap[facilityTypeKorean] || "other";
+          
+          const phoneNumber = String(row["휴대전화번호"] || "").replace(/[^0-9]/g, "");
+          let registrationPassword = "";
+          if (phoneNumber.startsWith("010") && phoneNumber.length >= 11) {
+            registrationPassword = phoneNumber.slice(3, 11);
+          }
+
+          const franchiseData: InsertFranchise = {
+            facilityType: facilityType as InsertFranchise["facilityType"],
+            name: String(row["상호명"] || "").trim(),
+            ownerName: String(row["성명(대표자)"] || row["성명"] || "").trim() || null,
+            phoneNumber: phoneNumber || null,
+            registrationPassword: registrationPassword || null,
+            location: String(row["소재지"] || "").trim(),
+            businessRegistrationNumber: String(row["사업자등록증번호"] || row["사업자등록번호"] || "").trim(),
+            businessStatus: "영업중",
+            imageUrl: String(row["이미지"] || "").trim() || null,
+            region: null,
+          };
+
+          if (!franchiseData.name || !franchiseData.location || !franchiseData.businessRegistrationNumber) {
+            results.failed++;
+            results.errors.push(`Row missing required fields: ${franchiseData.name || "Unknown"}`);
+            continue;
+          }
+
+          await storage.createFranchise(franchiseData);
+          results.success++;
+        } catch (err) {
+          results.failed++;
+          results.errors.push(`Error processing row: ${err instanceof Error ? err.message : "Unknown error"}`);
+        }
+      }
+
+      res.json(results);
+    } catch (err) {
+      console.error("Excel upload error:", err);
+      res.status(500).json({ message: "Failed to process Excel file" });
     }
   });
 

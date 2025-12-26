@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Loader2, Building2, MapPin, Briefcase, BadgeCheck, Image as ImageIcon, Globe, User, Phone, Lock } from "lucide-react";
+import { Loader2, Building2, MapPin, Briefcase, BadgeCheck, Image as ImageIcon, User, Phone, Lock } from "lucide-react";
 
 const facilityTypes = [
   { value: "resort", label: "리조트" },
@@ -63,11 +63,6 @@ const facilityTypes = [
   { value: "other", label: "기타" },
 ];
 
-const regions = [
-  "서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종",
-  "경기도", "강원도", "충청북도", "충청남도", "전라북도", "전라남도",
-  "경상북도", "경상남도", "제주도"
-];
 
 export function FranchiseRegistrationDialog() {
   const [open, setOpen] = useState(false);
@@ -275,57 +270,27 @@ export function FranchiseRegistrationDialog() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="region"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="flex items-center gap-2">
-                      <Globe className="w-4 h-4 text-muted-foreground" />
-                      지역
-                    </FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value || ""}>
-                      <FormControl>
-                        <SelectTrigger className="rounded-xl bg-background/50" data-testid="select-region">
-                          <SelectValue placeholder="지역 선택" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {regions.map((region) => (
-                          <SelectItem key={region} value={region}>
-                            {region}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="businessStatus"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="flex items-center gap-2 text-xs font-medium">
-                      <BadgeCheck className="w-3 h-3 text-muted-foreground" />
-                      사업자 상태
-                    </FormLabel>
-                    <FormControl>
-                      <Input 
-                        placeholder="영업중 / 휴업" 
-                        className="rounded-xl bg-background/50"
-                        data-testid="input-business-status"
-                        {...field} 
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+            <FormField
+              control={form.control}
+              name="businessStatus"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="flex items-center gap-2">
+                    <BadgeCheck className="w-4 h-4 text-muted-foreground" />
+                    사업자 상태
+                  </FormLabel>
+                  <FormControl>
+                    <Input 
+                      placeholder="영업중 / 휴업" 
+                      className="rounded-xl bg-background/50"
+                      data-testid="input-business-status"
+                      {...field} 
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
             <FormField
               control={form.control}
