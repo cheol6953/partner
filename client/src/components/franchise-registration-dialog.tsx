@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Loader2, Building2, MapPin, Briefcase, BadgeCheck, Image as ImageIcon, Globe } from "lucide-react";
+import { Loader2, Building2, MapPin, Briefcase, BadgeCheck, Image as ImageIcon, Globe, User, Phone, Lock } from "lucide-react";
 
 const facilityTypes = [
   { value: "resort", label: "리조트" },
@@ -85,8 +85,20 @@ export function FranchiseRegistrationDialog() {
       businessRegistrationNumber: "",
       businessStatus: "",
       imageUrl: "",
+      ownerName: "",
+      phoneNumber: "",
+      registrationPassword: "",
     },
   });
+
+  const handlePhoneNumberChange = (value: string, onChange: (value: string) => void) => {
+    onChange(value);
+    const digitsOnly = value.replace(/[^0-9]/g, "");
+    if (digitsOnly.startsWith("010") && digitsOnly.length >= 11) {
+      const password = digitsOnly.slice(3, 11);
+      form.setValue("registrationPassword", password);
+    }
+  };
 
   const onSubmit = (data: InsertFranchise) => {
     createFranchise.mutate(data, {
@@ -190,6 +202,78 @@ export function FranchiseRegistrationDialog() {
                 </FormItem>
               )}
             />
+
+            <FormField
+              control={form.control}
+              name="ownerName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="flex items-center gap-2">
+                    <User className="w-4 h-4 text-muted-foreground" />
+                    성명 (대표자)
+                  </FormLabel>
+                  <FormControl>
+                    <Input 
+                      placeholder="예: 홍길동" 
+                      className="rounded-xl bg-background/50"
+                      data-testid="input-owner-name"
+                      {...field}
+                      value={field.value || ""}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="phoneNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-muted-foreground" />
+                      휴대전화번호
+                    </FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="010-0000-0000" 
+                        className="rounded-xl bg-background/50"
+                        data-testid="input-phone-number"
+                        value={field.value || ""}
+                        onChange={(e) => handlePhoneNumberChange(e.target.value, field.onChange)}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="registrationPassword"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="flex items-center gap-2">
+                      <Lock className="w-4 h-4 text-muted-foreground" />
+                      등록 비밀번호
+                    </FormLabel>
+                    <FormControl>
+                      <Input 
+                        placeholder="자동 생성됨" 
+                        className="rounded-xl bg-background/50"
+                        data-testid="input-registration-password"
+                        readOnly
+                        {...field}
+                        value={field.value || ""}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
 
             <div className="grid grid-cols-2 gap-4">
               <FormField

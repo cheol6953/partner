@@ -44,6 +44,10 @@ export const franchises = pgTable("franchises", {
   businessStatus: text("business_status").notNull(),
   imageUrl: text("image_url"),
   viewCount: integer("view_count").default(0),
+  // Owner information
+  ownerName: text("owner_name"),
+  phoneNumber: text("phone_number"),
+  registrationPassword: text("registration_password"),
   // NTS verification fields
   ntsBusinessStatus: text("nts_business_status"), // 계속사업자, 휴업자, 폐업자
   ntsBusinessStatusCode: text("nts_business_status_code"), // 01: 계속, 02: 휴업, 03: 폐업
