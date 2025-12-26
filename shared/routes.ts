@@ -32,6 +32,14 @@ export const api = {
         400: errorSchemas.validation,
       },
     },
+    view: {
+      method: 'GET' as const,
+      path: '/api/franchises/:id/view',
+      responses: {
+        200: z.object({ viewCount: z.number() }),
+        404: errorSchemas.notFound,
+      },
+    },
   },
 };
 

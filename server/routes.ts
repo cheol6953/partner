@@ -3,7 +3,6 @@ import type { Server } from "http";
 import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
-import { insertFranchiseSchema } from "@shared/schema";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -12,8 +11,17 @@ export async function registerRoutes(
   
   // Franchises Routes
   app.get(api.franchises.list.path, async (req, res) => {
-    const franchises = await storage.getFranchises();
-    res.json(franchises);
+    try {
+      const region = req.query.region as string | undefined;
+      const name = req.query.name as string | undefined;
+      const sortBy = (req.query.sortBy as 'viewCount' | 'recent') || undefined;
+
+      const franchises = await storage.getFranchises({ region, name, sortBy });
+      res.json(franchises);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Failed to fetch franchises" });
+    }
   });
 
   app.post(api.franchises.create.path, async (req, res) => {
@@ -32,49 +40,24 @@ export async function registerRoutes(
     }
   });
 
-  // Seed Data
-  const existing = await storage.getFranchises();
-  if (existing.length === 0) {
-    console.log("Seeding franchises...");
-    const seedData = [
-      {
-        facilityType: "restaurant",
-        name: "Sample Dakgalbi",
-        location: "Gangwon-do Chuncheon-si Joyang-dong",
-        businessRegistrationNumber: "123-45-67890",
-        businessStatus: "Active",
-        imageUrl: "https://placehold.co/600x400/png?text=Dakgalbi"
-      },
-      {
-        facilityType: "museum",
-        name: "Chuncheon National Museum",
-        location: "Gangwon-do Chuncheon-si Seoksa-dong",
-        businessRegistrationNumber: "987-65-43210",
-        businessStatus: "Active",
-        imageUrl: "https://placehold.co/600x400/png?text=Museum"
-      },
-      {
-        facilityType: "cafe",
-        name: "River View Cafe",
-        location: "Gangwon-do Chuncheon-si Gubongsan",
-        businessRegistrationNumber: "555-55-55555",
-        businessStatus: "Active",
-        imageUrl: "https://placehold.co/600x400/png?text=Cafe"
+  app.get(api.franchises.view.path, async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const franchise = await storage.getFranchiseById(id);
+      
+      if (!franchise) {
+        return res.status(404).json({ message: "Franchise not found" });
       }
-    ];
 
-    for (const data of seedData) {
-      // We need to parse it to ensure it matches the schema types (though we wrote it manually)
-      // insertFranchiseSchema handles the parsing implicitly or we can just pass it if types align
-      // But facilityType needs to be one of the enum values.
-      try {
-        await storage.createFranchise(data as any);
-      } catch (e) {
-        console.error("Failed to seed item:", e);
-      }
+      await storage.incrementViewCount(id);
+      const updated = await storage.getFranchiseById(id);
+      
+      res.json({ viewCount: updated?.viewCount || 0 });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Failed to update view count" });
     }
-    console.log("Seeding complete.");
-  }
+  });
 
   return httpServer;
 }
