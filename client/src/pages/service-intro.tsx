@@ -55,6 +55,9 @@ export default function ServiceIntro() {
               <Link href="/service-intro" className="hover:text-foreground transition-colors">
                 서비스 소개
               </Link>
+              <Link href="/" className="hover:text-foreground transition-colors">
+                제휴처 등록
+              </Link>
               <Link href="/find-franchise" className="hover:text-foreground transition-colors">
                 가맹점 찾기
               </Link>
