@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, useRoute } from "wouter";
-import { Sparkles, ArrowLeft, MapPin, FileText, Eye, Globe } from "lucide-react";
+import { Sparkles, ArrowLeft, MapPin, FileText, Eye, Globe, CheckCircle, XCircle, Clock, AlertCircle } from "lucide-react";
 import { useFranchise, useIncrementViewCount } from "@/hooks/use-franchises";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -113,9 +113,33 @@ export default function FranchiseDetail() {
                 <Badge className="bg-primary/10 text-primary border-none">
                   {facilityTypeLabel[franchise.facilityType] || franchise.facilityType}
                 </Badge>
-                <Badge variant="secondary" className="bg-green-50 text-green-700 border-none">
-                  {franchise.businessStatus || "운영 중"}
-                </Badge>
+                {/* NTS verified status badge */}
+                {franchise.ntsBusinessStatusCode ? (
+                  <Badge 
+                    className={`gap-1 border-none ${
+                      franchise.ntsBusinessStatusCode === "01" 
+                        ? "bg-green-500 text-white" 
+                        : franchise.ntsBusinessStatusCode === "02" 
+                          ? "bg-yellow-500 text-white" 
+                          : franchise.ntsBusinessStatusCode === "03" 
+                            ? "bg-red-500 text-white"
+                            : "bg-gray-500 text-white"
+                    }`}
+                  >
+                    {franchise.ntsBusinessStatusCode === "01" ? <CheckCircle className="w-3 h-3" /> : 
+                     franchise.ntsBusinessStatusCode === "02" ? <Clock className="w-3 h-3" /> : 
+                     franchise.ntsBusinessStatusCode === "03" ? <XCircle className="w-3 h-3" /> : 
+                     <AlertCircle className="w-3 h-3" />}
+                    {franchise.ntsBusinessStatusCode === "01" ? "계속" : 
+                     franchise.ntsBusinessStatusCode === "02" ? "휴업" : 
+                     franchise.ntsBusinessStatusCode === "03" ? "폐업" : "미확인"}
+                  </Badge>
+                ) : (
+                  <Badge variant="secondary" className="gap-1 bg-gray-100 text-gray-600 border-none">
+                    <AlertCircle className="w-3 h-3" />
+                    미확인
+                  </Badge>
+                )}
                 {franchise.region && (
                   <Badge variant="outline" className="gap-1">
                     <Globe className="w-3 h-3" />
@@ -179,13 +203,59 @@ export default function FranchiseDetail() {
                   </div>
                 </div>
 
-                <div className="bg-primary/5 border border-primary/20 rounded-lg p-6">
-                  <h3 className="font-semibold text-foreground mb-2">
-                    사업자상태
+                {/* NTS Verified Info */}
+                <div className={`border rounded-lg p-6 ${
+                  franchise.ntsBusinessStatusCode === "01" 
+                    ? "bg-green-50 border-green-200" 
+                    : franchise.ntsBusinessStatusCode === "02" 
+                      ? "bg-yellow-50 border-yellow-200" 
+                      : franchise.ntsBusinessStatusCode === "03" 
+                        ? "bg-red-50 border-red-200"
+                        : "bg-gray-50 border-gray-200"
+                }`}>
+                  <h3 className="font-semibold text-foreground mb-3">
+                    국세청 확인 정보
                   </h3>
-                  <p className="text-muted-foreground">
-                    {franchise.businessStatus}
-                  </p>
+                  {franchise.ntsBusinessStatusCode ? (
+                    <div className="space-y-2 text-sm">
+                      <div className="flex justify-between">
+                        <span className="text-muted-foreground">사업자상태:</span>
+                        <span className={`font-medium ${
+                          franchise.ntsBusinessStatusCode === "01" ? "text-green-700" :
+                          franchise.ntsBusinessStatusCode === "02" ? "text-yellow-700" :
+                          franchise.ntsBusinessStatusCode === "03" ? "text-red-700" : ""
+                        }`}>
+                          {franchise.ntsBusinessStatus || (
+                            franchise.ntsBusinessStatusCode === "01" ? "계속사업자" :
+                            franchise.ntsBusinessStatusCode === "02" ? "휴업자" :
+                            franchise.ntsBusinessStatusCode === "03" ? "폐업자" : "확인불가"
+                          )}
+                        </span>
+                      </div>
+                      {franchise.ntsTaxType && (
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">과세유형:</span>
+                          <span className="font-medium">{franchise.ntsTaxType}</span>
+                        </div>
+                      )}
+                      {franchise.ntsEndDate && (
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">폐업일자:</span>
+                          <span className="font-medium">{franchise.ntsEndDate}</span>
+                        </div>
+                      )}
+                      {franchise.ntsVerifiedAt && (
+                        <div className="flex justify-between text-xs text-muted-foreground/70 pt-2 border-t mt-2">
+                          <span>확인일시:</span>
+                          <span>{new Date(franchise.ntsVerifiedAt).toLocaleString("ko-KR")}</span>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground text-sm">
+                      아직 국세청 정보가 확인되지 않았습니다.
+                    </p>
+                  )}
                 </div>
 
                 <Button variant="default" className="w-full">

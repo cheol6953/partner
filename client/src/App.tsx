@@ -9,6 +9,7 @@ import ServiceIntro from "@/pages/service-intro";
 import FindFranchise from "@/pages/find-franchise";
 import CustomerService from "@/pages/customer-service";
 import FranchiseDetail from "@/pages/franchise-detail";
+import Admin from "@/pages/admin";
 
 function Router() {
   return (
@@ -18,6 +19,7 @@ function Router() {
       <Route path="/find-franchise" component={FindFranchise} />
       <Route path="/customer-service" component={CustomerService} />
       <Route path="/franchise/:id" component={FranchiseDetail} />
+      <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -226,9 +226,26 @@ export function FranchiseList() {
                   )}
                   
                   <div className="absolute top-4 right-4 flex gap-2">
-                    <Badge className="px-3 py-1 text-xs font-medium shadow-sm backdrop-blur-md bg-white/90 text-black border-none">
-                      {item.businessStatus}
-                    </Badge>
+                    {item.ntsBusinessStatusCode && (
+                      <Badge 
+                        className={`px-3 py-1 text-xs font-medium shadow-sm backdrop-blur-md border-none ${
+                          item.ntsBusinessStatusCode === "01" 
+                            ? "bg-green-500/90 text-white" 
+                            : item.ntsBusinessStatusCode === "02" 
+                              ? "bg-yellow-500/90 text-white" 
+                              : item.ntsBusinessStatusCode === "03" 
+                                ? "bg-red-500/90 text-white"
+                                : "bg-white/90 text-black"
+                        }`}
+                      >
+                        {item.ntsBusinessStatusCode === "01" ? "계속" : item.ntsBusinessStatusCode === "02" ? "휴업" : item.ntsBusinessStatusCode === "03" ? "폐업" : item.ntsBusinessStatus || "미확인"}
+                      </Badge>
+                    )}
+                    {!item.ntsBusinessStatusCode && (
+                      <Badge className="px-3 py-1 text-xs font-medium shadow-sm backdrop-blur-md bg-gray-400/90 text-white border-none">
+                        미확인
+                      </Badge>
+                    )}
                   </div>
                   
                   {/* View Count */}

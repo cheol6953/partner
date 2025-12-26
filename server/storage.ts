@@ -47,10 +47,10 @@ export class DatabaseStorage implements IStorage {
       conditions.push(ilike(franchises.name, `%${filters.name}%`));
     }
 
-    const query = db.select().from(franchises).$dynamic();
+    let query = db.select().from(franchises).$dynamic();
 
     if (conditions.length > 0) {
-      query.where(conditions.length === 1 ? conditions[0] : and(...conditions));
+      query = query.where(conditions.length === 1 ? conditions[0] : and(...conditions));
     }
 
     // Apply sorting with secondary sort by createdAt for stability
