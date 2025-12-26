@@ -40,7 +40,7 @@ export default function FindFranchise() {
             강원생활도민증 제휴처 목록
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl">
-            모바일 강원생활도민증으로 요기조기에 마련한 강원자치도의 명소에서 보내는 초대장 입니다. 
+            모바일 강원생활도민증은 요기조기에 마련한 강원자치도의 명소에서 보내는 초대장 입니다. 
             제휴처에 비치된 QR인증 후 로그인하면 강원생활도민증이 자동으로 표출됩니다. 제휴처에 제시하면 해당되는 할인 혜택을 받을 수 있습니다.
           </p>
         </div>
