@@ -43,11 +43,11 @@ export default function Home() {
         <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
-              등록된 제휴처 목록
+              강원생활도민증 제휴처 목록
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl">
-              다양한 문화 시설과 맛집들이 여러분과의 제휴를 기다리고 있습니다.
-              원하는 시설을 찾아보세요.
+              모바일 강원생활도민증으로 요기조기에 마련한 강원자치도의 명소에서 보내는 초대장 입니다. 
+              제휴처에 비치된 QR인증 후 로그인하면 강원생활도민증이 자동으로 표출됩니다. 제휴처에 제시하면 해당되는 할인 혜택을 받을 수 있습니다.
             </p>
           </div>
           
