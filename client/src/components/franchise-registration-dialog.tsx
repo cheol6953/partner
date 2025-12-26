@@ -162,12 +162,18 @@ export function FranchiseRegistrationDialog() {
                         <SelectValue placeholder="시설 유형을 선택하세요" />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="max-h-60">
-                      {facilityTypes.map((type) => (
-                        <SelectItem key={type.value} value={type.value}>
-                          {type.label}
-                        </SelectItem>
-                      ))}
+                    <SelectContent className="w-[480px] p-2">
+                      <div className="grid grid-cols-4 gap-1">
+                        {facilityTypes.map((type) => (
+                          <SelectItem 
+                            key={type.value} 
+                            value={type.value}
+                            className="text-xs px-2 py-1.5 cursor-pointer"
+                          >
+                            {type.label}
+                          </SelectItem>
+                        ))}
+                      </div>
                     </SelectContent>
                   </Select>
                   <FormMessage />
