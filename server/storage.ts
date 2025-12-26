@@ -1,6 +1,6 @@
 import { users, franchises, type User, type InsertUser, type Franchise, type InsertFranchise } from "@shared/schema";
 import { db } from "./db";
-import { eq, like, or } from "drizzle-orm";
+import { eq, ilike, and, desc, SQL } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
@@ -11,7 +11,7 @@ export interface IStorage {
   createFranchise(franchise: InsertFranchise): Promise<Franchise>;
   getFranchises(filters?: { region?: string; name?: string; sortBy?: 'viewCount' | 'recent' }): Promise<Franchise[]>;
   getFranchiseById(id: number): Promise<Franchise | undefined>;
-  incrementViewCount(id: number): Promise<void>;
+  incrementViewCount(id: number): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -36,29 +36,28 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getFranchises(filters?: { region?: string; name?: string; sortBy?: 'viewCount' | 'recent' }): Promise<Franchise[]> {
-    let query = db.select().from(franchises);
+    const conditions: SQL[] = [];
 
     if (filters?.region) {
-      query = query.where(eq(franchises.region, filters.region));
+      conditions.push(eq(franchises.region, filters.region));
     }
 
     if (filters?.name) {
-      query = query.where(
-        or(
-          like(franchises.name, `%${filters.name}%`),
-          like(franchises.location, `%${filters.name}%`)
-        )
-      );
+      conditions.push(ilike(franchises.name, `%${filters.name}%`));
     }
 
-    // Apply sorting
+    let query = db.select().from(franchises);
+
+    if (conditions.length > 0) {
+      query = query.where(conditions.length === 1 ? conditions[0] : and(...conditions));
+    }
+
+    // Apply sorting with secondary sort by createdAt for stability
     if (filters?.sortBy === 'viewCount') {
-      query = query.orderBy((db) => [db.sql`${franchises.viewCount} DESC`]);
+      return await query.orderBy(desc(franchises.viewCount), desc(franchises.createdAt));
     } else {
-      query = query.orderBy((db) => [db.sql`${franchises.createdAt} DESC`]);
+      return await query.orderBy(desc(franchises.createdAt));
     }
-
-    return await query;
   }
 
   async getFranchiseById(id: number): Promise<Franchise | undefined> {
@@ -66,10 +65,16 @@ export class DatabaseStorage implements IStorage {
     return franchise;
   }
 
-  async incrementViewCount(id: number): Promise<void> {
+  async incrementViewCount(id: number): Promise<number> {
+    const franchise = await this.getFranchiseById(id);
+    if (!franchise) return 0;
+    
+    const newCount = (franchise.viewCount || 0) + 1;
     await db.update(franchises)
-      .set({ viewCount: db.sql`${franchises.viewCount} + 1` })
+      .set({ viewCount: newCount })
       .where(eq(franchises.id, id));
+    
+    return newCount;
   }
 }
 

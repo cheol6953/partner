@@ -27,27 +27,25 @@ export default function CustomerService() {
       {/* Header */}
       <header className="bg-white border-b sticky top-0 z-10 backdrop-blur-md bg-white/80 supports-[backdrop-filter]:bg-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-          <Link href="/">
-            <a className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <div className="bg-primary/10 p-2 rounded-lg">
-                <Sparkles className="w-6 h-6 text-primary" />
-              </div>
-              <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                Franchise<span className="text-primary">Hub</span>
-              </h1>
-            </a>
+          <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+            <div className="bg-primary/10 p-2 rounded-lg">
+              <Sparkles className="w-6 h-6 text-primary" />
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+              Franchise<span className="text-primary">Hub</span>
+            </h1>
           </Link>
           
           <div className="flex items-center gap-4">
             <nav className="hidden md:flex gap-6 text-sm font-medium text-muted-foreground mr-4">
-              <Link href="/service-intro">
-                <a className="hover:text-foreground transition-colors">서비스 소개</a>
+              <Link href="/service-intro" className="hover:text-foreground transition-colors">
+                서비스 소개
               </Link>
-              <Link href="/find-franchise">
-                <a className="hover:text-foreground transition-colors">가맹점 찾기</a>
+              <Link href="/find-franchise" className="hover:text-foreground transition-colors">
+                가맹점 찾기
               </Link>
-              <Link href="/customer-service">
-                <a className="hover:text-foreground transition-colors">고객센터</a>
+              <Link href="/customer-service" className="hover:text-foreground transition-colors">
+                고객센터
               </Link>
             </nav>
           </div>
@@ -85,33 +83,21 @@ export default function CustomerService() {
         </div>
 
         {/* FAQ Section */}
-        <div className="mb-16">
-          <h3 className="text-3xl font-bold text-foreground mb-8">
+        <div>
+          <h3 className="text-2xl font-bold text-foreground mb-8">
             자주 묻는 질문
           </h3>
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <Card key={idx} className="p-6">
-                <h4 className="font-bold text-foreground mb-3">
-                  Q. {faq.question}
+              <div key={idx} className="bg-card border rounded-lg p-6">
+                <h4 className="font-semibold text-foreground mb-2">
+                  {faq.question}
                 </h4>
-                <p className="text-muted-foreground">
-                  A. {faq.answer}
-                </p>
-              </Card>
+                <p className="text-muted-foreground">{faq.answer}</p>
+              </div>
             ))}
           </div>
         </div>
-
-        {/* Support Form */}
-        <Card className="p-8 bg-primary/5 border-primary/20">
-          <h3 className="text-2xl font-bold text-foreground mb-6">
-            더 궁금한 점이 있으신가요?
-          </h3>
-          <p className="text-muted-foreground mb-6">
-            위의 연락처로 문의주시면 빠르게 답변 드리겠습니다.
-          </p>
-        </Card>
       </main>
 
       {/* Footer */}

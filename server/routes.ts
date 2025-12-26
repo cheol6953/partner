@@ -9,7 +9,7 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
-  // Franchises Routes
+  // Franchises Routes - List all franchises with optional filters
   app.get(api.franchises.list.path, async (req, res) => {
     try {
       const region = req.query.region as string | undefined;
@@ -24,6 +24,7 @@ export async function registerRoutes(
     }
   });
 
+  // Create a new franchise
   app.post(api.franchises.create.path, async (req, res) => {
     try {
       const input = api.franchises.create.input.parse(req.body);
@@ -40,19 +41,44 @@ export async function registerRoutes(
     }
   });
 
-  app.get(api.franchises.view.path, async (req, res) => {
+  // Get franchise by ID
+  app.get("/api/franchises/:id", async (req, res) => {
     try {
       const id = Number(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid franchise ID" });
+      }
+      
       const franchise = await storage.getFranchiseById(id);
       
       if (!franchise) {
         return res.status(404).json({ message: "Franchise not found" });
       }
 
-      await storage.incrementViewCount(id);
-      const updated = await storage.getFranchiseById(id);
+      res.json(franchise);
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ message: "Failed to fetch franchise" });
+    }
+  });
+
+  // Increment view count for a franchise
+  app.post("/api/franchises/:id/view", async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid franchise ID" });
+      }
       
-      res.json({ viewCount: updated?.viewCount || 0 });
+      const franchise = await storage.getFranchiseById(id);
+      
+      if (!franchise) {
+        return res.status(404).json({ message: "Franchise not found" });
+      }
+
+      const newViewCount = await storage.incrementViewCount(id);
+      
+      res.json({ viewCount: newViewCount });
     } catch (err) {
       console.error(err);
       res.status(500).json({ message: "Failed to update view count" });
