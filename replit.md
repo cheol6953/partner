@@ -1,8 +1,8 @@
-# FranchiseHub
+# 강원생활도민증 제휴처
 
 ## Overview
 
-FranchiseHub is a Korean-language franchise and partner facility directory platform. It enables users to browse, search, and register various facility types including restaurants, hotels, cultural venues, and service providers. The application supports facility filtering by region and name, view count tracking, and provides a clean corporate-style interface designed for trustworthiness.
+강원생활도민증 제휴처는 Korean-language franchise and partner facility directory platform. It enables users to browse, search, and register various facility types including restaurants, hotels, cultural venues, and service providers. The application supports facility filtering by region and name, view count tracking, and provides a clean corporate-style interface designed for trustworthiness.
 
 ## User Preferences
 

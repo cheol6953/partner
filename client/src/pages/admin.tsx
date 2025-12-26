@@ -128,7 +128,7 @@ export default function Admin() {
               <Sparkles className="w-6 h-6 text-primary" />
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Franchise<span className="text-primary">Hub</span>
+              강원생활도민증 <span className="text-primary">제휴처</span>
             </h1>
           </Link>
           
@@ -277,7 +277,7 @@ export default function Admin() {
       <footer className="border-t bg-card py-12 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-sm text-muted-foreground">
-            © 2024 FranchiseHub. All rights reserved.
+            © 2024 강원생활도민증 제휴처. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <a href="#" className="hover:text-foreground">이용약관</a>
