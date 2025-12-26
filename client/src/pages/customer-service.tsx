@@ -73,7 +73,7 @@ export default function CustomerService() {
           <Card className="p-8 flex flex-col items-center text-center">
             <Phone className="w-8 h-8 text-primary mb-4" />
             <h3 className="font-bold text-foreground mb-2">전화</h3>
-            <p className="text-muted-foreground">1234-5678</p>
+            <p className="text-muted-foreground">033-249-2253</p>
           </Card>
           <Card className="p-8 flex flex-col items-center text-center">
             <MapPin className="w-8 h-8 text-primary mb-4" />
